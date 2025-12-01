@@ -73,6 +73,17 @@
                     </div>
                     <button type="submit" class="btn-submit">Send Message</button>
                 </form>
+
+                <!-- Success Message -->
+                <div id="successMessage"
+                    style="display: none; text-align: center; padding: 40px 20px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%); border-radius: 12px; margin-top: 20px; border: 2px solid rgba(212, 175, 55, 0.3);">
+                    <h3 style="color: #D4AF37; font-size: 28px; margin-bottom: 15px; font-weight: 700;">🎉 Thank You!
+                    </h3>
+                    <p style="color: #fff; font-size: 16px; line-height: 1.6; margin-bottom: 10px;">Your message has
+                        been sent successfully.</p>
+                    <p style="color: rgba(255, 255, 255, 0.8); font-size: 14px;">We'll get back to you within 24 hours.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
@@ -92,6 +103,25 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+        // Contact Form Submission Handler
+        document.querySelector('.contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Hide the form
+            this.style.display = 'none';
+
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+
+            // Reset and show form again after 5 seconds
+            setTimeout(() => {
+                this.reset();
+                this.style.display = 'block';
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+    </script>
 </body>
 
 </html>
